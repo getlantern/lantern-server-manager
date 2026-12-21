@@ -64,6 +64,13 @@ nfpms:
         dst: /etc/systemd/system/cloud-init.service
         type: config|noreplace
         packager: deb
+      # Not a config file, so every upgrade replaces it: this is how installed
+      # servers learn a new repository signing key.
+      - src: ./cloud/lantern-packages.asc
+        dst: /etc/apt/keyrings/lantern-packages.asc
+        file_info:
+          mode: 0644
+        packager: deb
 
 furies:
   - account: getlantern
